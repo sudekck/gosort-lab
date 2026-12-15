@@ -1,13 +1,13 @@
-// Name Surname StudentID
+// Sude Kucukoglu 251ADB136
 // Resources used: <every AI tool, website and book you used; details in comments where you used them>
-
+//ChatGPT explained step by step every code
 package main
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Sude"
+	StudentSurname = "Kucukoglu"
+	StudentID      = "251ADB136"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -16,27 +16,64 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	count := 4
+
+	for count*count < n {
+		count++
+	}
+	return count
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+	chunks := make([][]int, k)
+	size := len(nums) / k
+	extra := len(nums) % k
+	start := 0
+
+	for i := 0; i < k; i++ {
+		end := start + size
+		if i < extra {
+			end++
+		}
+		chunks[i] = nums[start:end]
+		start = end
+	}
+
+	return chunks
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
-	// TODO
-	return nil
+	result := make([]int, 0)
+	i := 0
+	j := 0
+
+	for i < len(a) && j < len(b) {
+		if a[i] <= b[j] {
+			result = append(result, a[i])
+			i++
+		} else {
+			result = append(result, b[j])
+			j++
+		}
+	}
+
+	result = append(result, a[i:]...)
+	result = append(result, b[j:]...)
+
+	return result
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	result := make([]int, 0)
+
+	for _, chunk := range chunks {
+		result = MergeTwo(result, chunk)
+	}
+	return result
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
